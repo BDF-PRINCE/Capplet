@@ -1,0 +1,66 @@
+{
+  "name": "capplet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fast, local file search with a single best match.",
+  "main": "./out/main/index.js",
+  "author": {
+    "name": "Capplet",
+    "email": "capplet@capplet.invalid"
+  },
+  "homepage": "https://capplet.invalid/",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json",
+    "typecheck:test": "tsc --noEmit -p tsconfig.test.json",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web && npm run typecheck:test",
+    "build": "npm run typecheck && electron-vite build",
+    "package": "npm run build && electron-builder",
+    "package:win": "npm run build && electron-builder --win nsis",
+    "package:win:zip": "npm run build && tsx scripts/prepare-win-native.ts && electron-builder --win zip -c.npmRebuild=false -c.win.signAndEditExecutable=false",
+    "package:check": "tsx scripts/check-package.ts",
+    "install:cli": "tsx scripts/install-cli.ts",
+    "test:network": "tsx scripts/no-network-test.ts",
+    "test": "vitest run",
+    "bench:fts": "node bench/fts-spike.mjs",
+    "bench:typo": "tsx scripts/bench-typo.ts",
+    "scan": "tsx scripts/scan.ts"
+  },
+  "dependencies": {
+    "@parcel/watcher": "^2.6.0",
+    "better-sqlite3": "^13.0.3",
+    "electron-log": "^5.4.4",
+    "picomatch": "^4.0.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electron/fuses": "^1.8.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.19.2",
+    "@types/picomatch": "^4.0.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.2.0",
+    "electron": "^45.0.0",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7",
+    "vitest": "^5.0.5"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true,
+    "better-sqlite3@13.0.3": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "optionalDependencies": {
+    "@parcel/watcher-win32-x64": "^2.6.0"
+  }
+}
